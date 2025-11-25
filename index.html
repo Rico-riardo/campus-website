@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universitas Digital Indonesia - Pendaftaran Online</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo-container">
+          <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #1e40af; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <i class="ph-fill ph-student"></i>
+          </div>
+          <div class="logo-text">
+            <div class="logo-title">Universitas Digital</div>
+            <div class="logo-subtitle">Excellence in Education</div>
+          </div>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#programs">Program Studi</a></li>
+          <li><a href="#news">Berita</a></li>
+          <li><a href="#registration">Pendaftaran</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <h1 data-aos="fade-down" data-aos-duration="1000">Selamat Datang di Universitas Digital Indonesia</h1>
+      
+      <p data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">Membangun Masa Depan Melalui Pendidikan yang Berkualitas</p>
+      
+      <a href="#registration" class="btn" data-aos="zoom-in" data-aos-delay="400">Daftar Sekarang</a>
+    </section>
+
+    <section class="programs" id="programs">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Program Studi Unggulan</h2>
+        
+        <div class="program-grid">
+          <div class="program-card" data-aos="fade-up" data-aos-delay="0">
+            <h3><i class="ph-duotone ph-code"></i> Teknik Informatika</h3>
+            <p>Program studi yang mempelajari pemrograman, pengembangan software, dan teknologi informasi terkini.</p>
+          </div>
+          
+          <div class="program-card" data-aos="fade-up" data-aos-delay="100">
+            <h3><i class="ph-duotone ph-chart-bar"></i> Manajemen Bisnis</h3>
+            <p>Mempersiapkan mahasiswa menjadi pemimpin bisnis yang inovatif dan berwawasan global.</p>
+          </div>
+          
+          <div class="program-card" data-aos="fade-up" data-aos-delay="200">
+            <h3><i class="ph-duotone ph-palette"></i> Desain Komunikasi Visual</h3>
+            <p>Mengembangkan kreativitas dalam desain grafis, multimedia, dan komunikasi visual modern.</p>
+          </div>
+          
+          <div class="program-card" data-aos="fade-up" data-aos-delay="300">
+            <h3><i class="ph-duotone ph-heartbeat"></i> Kesehatan Masyarakat</h3>
+            <p>Fokus pada promosi kesehatan, pencegahan penyakit, dan peningkatan kualitas hidup masyarakat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="news">
+      <h2 class="section-title" data-aos="fade-right">Berita Terkini</h2>
+      <div class="news-grid" id="newsContainer" data-aos="fade-up" data-aos-delay="200">
+        <div class="loading">Memuat berita...</div>
+      </div>
+    </section>
+
+    <section class="programs" id="registration">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Formulir Pendaftaran</h2>
+
+        <div class="success-message" id="successMessage">
+          <i class="ph-fill ph-check-circle"></i> Pendaftaran berhasil! Cek email Anda untuk kode verifikasi OTP.
+        </div>
+
+        <div class="loading-spinner" id="loadingSpinner"></div>
+
+        <form class="registration-form" id="registrationForm" data-aos="zoom-in-up" data-aos-duration="800">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" name="nama" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label>No. Telepon</label>
+            <input type="tel" name="telepon" required />
+          </div>
+          <div class="form-group">
+            <label>Program Studi</label>
+            <select name="prodi" required>
+              <option value="">Pilih Program Studi</option>
+              <option value="Teknik Informatika">Teknik Informatika</option>
+              <option value="Manajemen Bisnis">Manajemen Bisnis</option>
+              <option value="Desain Komunikasi Visual">Desain Komunikasi Visual</option>
+              <option value="Kesehatan Masyarakat">Kesehatan Masyarakat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Alamat</label>
+            <textarea name="alamat" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Kirim Pendaftaran</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 2rem; padding: 2rem; background: white; border-radius: 10px;" data-aos="fade-up" data-aos-delay="300">
+          <p style="color: #666; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <i class="ph-duotone ph-envelope-simple"></i> Setelah submit, Anda akan menerima kode OTP via email untuk verifikasi pendaftaran.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="otp-modal" id="otpModal">
+      <div class="otp-content">
+        <h2><i class="ph-duotone ph-lock-key"></i> Verifikasi Email</h2>
+        <p>
+          Masukkan kode OTP yang telah dikirim ke email:<br /><strong id="otpEmail" style="color: #2563eb;"></strong>
+        </p>
+
+        <div class="otp-input-group">
+          <input type="text" class="otp-input" maxlength="1" data-index="0" />
+          <input type="text" class="otp-input" maxlength="1" data-index="1" />
+          <input type="text" class="otp-input" maxlength="1" data-index="2" />
+          <input type="text" class="otp-input" maxlength="1" data-index="3" />
+          <input type="text" class="otp-input" maxlength="1" data-index="4" />
+          <input type="text" class="otp-input" maxlength="1" data-index="5" />
+        </div>
+
+        <div class="otp-timer" id="otpTimer">Kode berlaku: 5:00</div>
+
+        <div class="otp-buttons">
+          <button class="otp-btn otp-btn-verify" onclick="verifyOTP()">Verifikasi</button>
+          <button class="otp-btn otp-btn-resend" onclick="resendOTP()">Kirim Ulang</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Universitas Digital Indonesia. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      // Inisialisasi Animasi
+      AOS.init({
+        duration: 800, // Kecepatan animasi (800ms)
+        once: true,    // Animasi cuma jalan sekali saat scroll ke bawah
+        offset: 100    // Jarak dari bawah layar sebelum animasi mulai
+      });
+    </script>
+    
+    <script src="js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,818 @@
+/* =========================================
+   MODERN UNIVERSITY THEME - PREMIUM BLUE
+   ========================================= */
+
+/* Reset & General Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", "Roboto", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: #334155; /* Warna teks abu-abu gelap (lebih lembut dari hitam) */
+  background-color: #f8fafc; /* Latar belakang sangat muda (clean) */
+}
+
+/* Header & Navigation */
+header {
+  /* Gradient Biru Tua ke Biru Terang - Profesional */
+  background: linear-gradient(90deg, #0f172a 0%, #1e40af 100%);
+  color: white;
+  padding: 1rem 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Shadow lebih halus */
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800; /* Lebih tebal */
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #e2e8f0; /* Putih sedikit abu agar tidak menyilaukan */
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+/* Hero Section */
+.hero {
+  /* Overlay Biru Tua Transparan agar teks terbaca di atas gambar */
+  background-image: linear-gradient(
+      rgba(15, 23, 42, 0.85),
+      rgba(30, 58, 138, 0.7)
+    ),
+    url("https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1920&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  color: white;
+  padding: 180px 2rem 120px;
+  text-align: center;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 1s;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 1s 0.2s backwards;
+  color: #cbd5e1; /* Abu-abu terang */
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn {
+  display: inline-block;
+  padding: 16px 45px;
+  /* Warna Oranye/Emas untuk Tombol CTA (Call to Action) agar kontras dengan biru */
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  animation: fadeInUp 1s 0.4s backwards;
+  box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4); /* Shadow Oranye glowing */
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(245, 158, 11, 0.5);
+  background: linear-gradient(135deg, #fbbf24 0%, #b45309 100%);
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+/* Programs Section */
+.programs {
+  background: #f1f5f9; /* Abu-abu sangat muda */
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  color: #0f172a; /* Biru Gelap hampir hitam */
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+/* Garis bawah kecil di judul */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #3b82f6; /* Biru terang */
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+.program-card {
+  background: white;
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Shadow lembut modern */
+  transition: all 0.3s ease;
+  border: 1px solid #f1f5f9;
+  text-align: center; /* Center alignment untuk kartu program */
+}
+
+.program-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15); /* Shadow biru saat hover */
+  border-color: #bfdbfe;
+}
+
+.program-card h3 {
+  color: #1e40af; /* Biru Tua */
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+/* News Section */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.news-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s;
+  border: 1px solid #e2e8f0;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.news-image {
+  width: 100%;
+  height: 220px;
+  /* Placeholder gradient jika gambar tidak ada */
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.news-content {
+  padding: 1.8rem;
+}
+
+.news-date {
+  color: #64748b; /* Slate gray */
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.news-card h3 {
+  margin-bottom: 1rem;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+/* Registration Form */
+.registration-form {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  background: white;
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+  margin-bottom: 1.8rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #e2e8f0; /* Border abu muda */
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  background: #f8fafc;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6; /* Border jadi biru saat diklik */
+  background: white;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(
+    135deg,
+    #2563eb 0%,
+    #1d4ed8 100%
+  ); /* Biru Solid */
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1rem;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+}
+
+/* Data Table (Jika digunakan nanti) */
+.data-table {
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  margin-top: 2rem;
+  border: 1px solid #e2e8f0;
+}
+
+.data-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.data-table td {
+  border-bottom: 1px solid #f1f5f9;
+  color: #475569;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #94a3b8;
+}
+
+/* Footer */
+footer {
+  background: #0f172a; /* Sangat gelap (Navy) */
+  color: #cbd5e1;
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 4px solid #3b82f6;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    left: -100%;
+    top: 60px; /* Sesuaikan tinggi header */
+    flex-direction: column;
+    background: #0f172a; /* Warna menu mobile sama dengan header */
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+    padding: 2rem 0;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-links.active {
+    left: 0;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+  }
+}
+/* =========================================
+   TAMBAHAN KHUSUS ADMIN DASHBOARD
+   ========================================= */
+
+/* Admin Header - Menyamakan dengan Header Utama */
+.admin-header {
+  background: linear-gradient(90deg, #0f172a 0%, #1e40af 100%);
+  padding: 1rem 2rem;
+  color: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.admin-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.admin-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-weight: 500;
+}
+
+/* Stats Grid (Kotak Angka Statistik) */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  transition: transform 0.3s;
+  /* Aksen garis kiri warna oranye */
+  border-left: 5px solid #f59e0b;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card h3 {
+  font-size: 2.5rem;
+  color: #1e40af; /* Angka Biru */
+  margin-bottom: 0.5rem;
+  font-weight: 800;
+}
+
+.stat-card p {
+  color: #64748b;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Filter & Controls */
+.admin-section {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  border: 1px solid #e2e8f0;
+}
+
+.filter-controls {
+  display: flex;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.filter-controls input,
+.filter-controls select {
+  padding: 10px 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+}
+
+.filter-controls button {
+  padding: 10px 20px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.filter-controls button:hover {
+  background: #2563eb;
+}
+
+/* Tombol Khusus */
+.logout-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 20px;
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #ef4444; /* Merah saat hover */
+  border-color: #ef4444;
+}
+
+.export-btn {
+  background: #10b981; /* Hijau */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+.export-btn:hover {
+  background: #059669;
+  transform: translateY(-2px);
+}
+
+/* Memperbaiki Tampilan Tabel di Admin */
+.data-table {
+  margin-top: 0;
+  box-shadow: none;
+  border: 1px solid #e2e8f0;
+}
+
+.data-table th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+}
+/* =========================================
+   STYLE KHUSUS LOGIN (UPDATE TERBARU)
+   ========================================= */
+
+/* 1. Container Utama (Latar Belakang Biru Penuh) */
+.login-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Gradasi Biru Navy Profesional */
+  background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+  padding: 20px;
+}
+
+/* 2. Kotak Login (Putih di Tengah) */
+.login-box {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px; /* Batas lebar agar proporsional */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Shadow lembut */
+  text-align: center;
+}
+
+.login-box h2 {
+  color: #1e40af; /* Biru Tua */
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+}
+
+/* 3. Form Input */
+.form-group {
+  margin-bottom: 1.2rem;
+  text-align: left; /* Agar label rata kiri */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #3b82f6; /* Biru saat diklik */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* 4. Tombol Login */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 1rem;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+
+/* 5. Pesan Error & Info */
+.error-message {
+  background-color: #fee2e2;
+  color: #ef4444;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  display: none; /* Tersembunyi default-nya */
+  border: 1px solid #fca5a5;
+}
+
+.info-box {
+  margin-top: 1.5rem;
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #64748b;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+}
+
+.info-box code {
+  background: #e2e8f0;
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #0f172a;
+  font-weight: bold;
+}
+
+/* 6. Link Kembali */
+.back-link {
+  margin-top: 1.5rem;
+}
+
+.back-link a {
+  text-decoration: none;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.back-link a:hover {
+  color: #3b82f6;
+}
+/* =========================================
+   PERBAIKAN ELEMENT NYASAR (MODAL & ALERT)
+   ========================================= */
+
+/* 1. Sembunyikan Pesan Sukses (Default) */
+.success-message {
+    display: none; /* Wajib hidden */
+    background: #d1fae5; /* Hijau muda lembut */
+    color: #065f46; /* Hijau tua teks */
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #6ee7b7;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* 2. Perbaiki Tampilan OTP Modal (Agar jadi Pop-up) */
+.otp-modal {
+    display: none; /* Wajib hidden di awal */
+    position: fixed; /* Mengambang di atas layar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.7); /* Latar belakang gelap transparan */
+    z-index: 9999; /* Paling atas */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px); /* Efek blur di belakangnya */
+}
+
+/* Class ini ditambahkan oleh Javascript saat tombol diklik */
+.otp-modal.active {
+    display: flex; /* Munculkan modal */
+}
+
+/* Kotak Putih OTP */
+.otp-content {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.otp-content h2 {
+    color: #1e40af;
+    margin-bottom: 0.5rem;
+}
+
+/* Input OTP */
+.otp-input-group {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.otp-input {
+    width: 45px;
+    height: 55px;
+    font-size: 1.5rem;
+    text-align: center;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.otp-input:focus {
+    border-color: #3b82f6;
+    outline: none;
+    transform: scale(1.1);
+}
+
+/* Tombol di dalam Modal */
+.otp-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.otp-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.otp-btn-verify {
+    background: #2563eb;
+    color: white;
+}
+
+.otp-btn-verify:hover { background: #1d4ed8; }
+
+.otp-btn-resend {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.otp-btn-resend:hover { background: #e2e8f0; }
+
+.otp-timer {
+    margin-top: 1rem;
+    color: #ef4444; /* Merah untuk timer */
+    font-weight: 600;
+    font-size: 0.9rem;
+}

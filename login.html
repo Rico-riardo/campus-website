@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Admin - Universitas Digital</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-box">
+        
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <i class="ph-duotone ph-shield-check" style="font-size: 4rem; color: #1e40af;"></i>
+        </div>
+        <h2 style="margin-bottom: 0.5rem;">Login Admin</h2>
+        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 2rem;">
+            Silakan masuk untuk mengelola data
+        </p>
+
+        <div class="error-message" id="errorMessage">
+            <i class="ph-bold ph-warning-circle"></i> <span id="errorText"></span>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Username</label>
+            <div style="position: relative;">
+                <input
+                  type="text"
+                  name="username"
+                  required
+                  autocomplete="username"
+                  placeholder="Masukkan username"
+                  style="padding-left: 40px;" 
+                />
+                <i class="ph-duotone ph-user" style="position: absolute; left: 12px; top: 12px; color: #94a3b8; font-size: 1.2rem;"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <div style="position: relative;">
+                <input
+                  type="password"
+                  name="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Masukkan password"
+                  style="padding-left: 40px;"
+                />
+                <i class="ph-duotone ph-lock" style="position: absolute; left: 12px; top: 12px; color: #94a3b8; font-size: 1.2rem;"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="login-btn">
+            <i class="ph-bold ph-sign-in"></i> Masuk Dashboard
+          </button>
+        </form>
+
+        <div class="info-box" style="display: flex; gap: 10px; align-items: start;">
+          <i class="ph-fill ph-info" style="color: #3b82f6; font-size: 1.2rem; margin-top: 2px;"></i>
+          <div>
+              <strong style="color: #334155;">Akun Demo:</strong><br />
+              User: <code style="color: #2563eb;">admin</code> <br>
+              Pass: <code style="color: #2563eb;">admin123</code>
+          </div>
+        </div>
+
+        <div class="back-link" style="text-align: center;">
+          <a href="index.html" style="display: inline-flex; align-items: center; gap: 5px;">
+            <i class="ph-bold ph-arrow-left"></i> Kembali ke Beranda
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const username = this.username.value;
+          const password = this.password.value;
+          const errorMsg = document.getElementById("errorMessage");
+          const errorText = document.getElementById("errorText");
+          const btn = document.querySelector(".login-btn");
+          const originalBtnText = btn.innerHTML;
+
+          // Animasi Loading
+          btn.disabled = true;
+          btn.innerHTML = '<i class="ph-bold ph-spinner ph-spin"></i> Memuat...';
+          errorMsg.style.display = "none";
+
+          try {
+            const response = await fetch("api/login.php", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+              },
+              body: `username=${encodeURIComponent(
+                username
+              )}&password=${encodeURIComponent(password)}`,
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+              // Simpan session
+              localStorage.setItem("adminLoggedIn", "true");
+              localStorage.setItem("adminUsername", username);
+
+              // Redirect
+              window.location.href = "admin.html";
+            } else {
+              errorText.textContent = result.message;
+              errorMsg.style.display = "block";
+              btn.disabled = false;
+              btn.innerHTML = originalBtnText;
+            }
+          } catch (error) {
+            console.error("Error:", error);
+            errorText.textContent = "Terjadi kesalahan koneksi";
+            errorMsg.style.display = "block";
+            btn.disabled = false;
+            btn.innerHTML = originalBtnText;
+          }
+        });
+    </script>
+  </body>
+</html>
