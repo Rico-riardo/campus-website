@@ -83,8 +83,8 @@ try {
     // ----------------------------------------------------------------
     // ⚠️ ISI KREDENSIAL ANDA DI SINI ⚠️
     // ----------------------------------------------------------------
-    $mail->Username   = 'ricoriardo28032003@gmail.com';      // Ganti dengan EMAIL GMAIL ASLI Anda
-    $mail->Password   = 'szks dpam vpyw szvo';       // Ganti dengan APP PASSWORD 16 digit
+    $mail->Username   = '';      // Ganti dengan EMAIL GMAIL ASLI Anda
+    $mail->Password   = '';       // Ganti dengan APP PASSWORD 16 digit
     // ----------------------------------------------------------------
     
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
